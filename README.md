@@ -47,7 +47,7 @@ Choose from five vehicles, each with different speed, acceleration, handling and
 |---|---:|---|
 | Falcon GT | 300 km/h | Balanced all-rounder |
 | Viper X | 350 km/h | Very fast, heavier steering |
-| Titan V8 | 280 km/h | Quick launch and sturdy handling |
+| Titan V8 | 280 km/h | Quick launch and shrugs off hits |
 | Phantom F1 | 375 km/h | Fastest car, but crashes hurt more |
 | Toofan Auto | 255 km/h | Small and nimble |
 
