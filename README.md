@@ -21,15 +21,27 @@ A browser-based 3D arcade racer set in a neon-lit city. Choose a car, pick a gam
 
 ## Screenshots
 
-Real captures of the published game, taken in headless Google Chrome at 1280 × 800.
+Real captures of the game running in headless Google Chrome at 1280 × 800, taken on 5 December 2026. The garage and the start line were captured by GitHub Actions from the published page. The three gameplay shots come from running this repository's `index.html` in the same browser with Three.js 0.160.0 served from a local copy; no page errors were reported in any of the three runs.
 
 ### Garage and mode selection
 
 ![Neon City: Overdrive garage, car selection and game modes](docs/screenshots/menu.png)
 
-### Mid-race
+### Start line countdown
 
-![Neon City: Overdrive during a race](docs/screenshots/race.png)
+![Neon City: Overdrive at the start line during the race countdown](docs/screenshots/race.png)
+
+### Racing with nitro
+
+The Falcon GT at 358 km/h in third place, with a near-miss bonus on screen.
+
+![Neon City: Overdrive during a race, using nitro](docs/screenshots/race-live.jpg)
+
+### Traffic Survival and Time Trial
+
+| Traffic Survival | Time Trial |
+|---|---|
+| ![Traffic Survival with the score and three lives in the corner](docs/screenshots/traffic-live.jpg) | ![Time Trial with the clock and distance left in the corner](docs/screenshots/trial-live.jpg) |
 
 ## Game modes
 
@@ -51,6 +63,14 @@ Choose from five vehicles, each with different speed, acceleration, handling and
 | Phantom F1 | 375 km/h | Fastest car, but crashes hurt more |
 | Toofan Auto | 255 km/h | Small and nimble |
 
+## On the road
+
+- The race starts with a countdown of about four seconds.
+- Gold pickups refill the nitro bar. Green pickups add a shield, up to three, and each shield absorbs one crash.
+- Near-misses build a combo and add to your score.
+- In Traffic Survival, the score and your remaining lives show in the corner. Three crashes end the run.
+- Best scores and best times are saved in your browser's local storage, per mode. Time Trial records are kept per car and distance.
+
 ## Race settings
 
 | Setting | Options |
@@ -66,9 +86,9 @@ Choose from five vehicles, each with different speed, acceleration, handling and
 |---|---|
 | ← / A | Steer left |
 | → / D | Steer right |
-| ↑ / W | Accelerate |
+| ↑ / W | Full throttle. Without it the car cruises at about 78% of its top speed |
 | ↓ / S | Brake |
-| Space | Nitro boost |
+| Space | Nitro boost, while the boost bar has charge left |
 | C | Change camera |
 | M | Toggle music |
 | P / Esc | Pause or resume |
