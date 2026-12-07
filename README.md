@@ -135,7 +135,6 @@ An internet connection is needed because the Three.js modules are loaded from js
 
 ## Known limits
 
-- The README screenshots were captured in headless Chrome at 1280 × 800. Safari and physical mobile devices have not been verified here.
 - Performance depends on the device's WebGL support and graphics hardware.
 - Three.js is loaded from jsDelivr, so the first load needs an internet connection.
 - This repository does not currently include a license file.
