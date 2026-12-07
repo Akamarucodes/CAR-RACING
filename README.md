@@ -2,7 +2,7 @@
 
 ![Neon City: Overdrive — a Three.js arcade racer](docs/banner.svg)
 
-A browser-based 3D arcade racer set in a neon-lit city. Choose a car, pick a game mode and race distance, then weave through traffic, collect boosts and take on five rivals.
+A browser-based 3D arcade racer set in a neon-lit city. Pick a car, race through six districts in career mode or jump straight into a quick play mode, drift for boosts, weave through traffic, outrun the police and take on a rival boss in every chapter.
 
 <p align="center">
   <a href="https://akamarucodes.github.io/CAR-RACING/"><strong>▶ Play Neon City: Overdrive</strong></a>
@@ -12,99 +12,122 @@ A browser-based 3D arcade racer set in a neon-lit city. Choose a car, pick a gam
 
 | | |
 |---|---|
-| Platform | Modern browser with WebGL and JavaScript modules |
+| Platform | Modern browser with WebGL and JavaScript modules; keyboard, gamepad or touch |
 | Built with | HTML, CSS, JavaScript and Three.js 0.160.0 |
 | Rendering | Three.js, EffectComposer and Unreal Bloom |
-| Audio | Web Audio API soundtrack, with an option to load your own audio |
-| Dependencies | Three.js modules loaded from jsDelivr; no build step |
+| Audio | Web Audio API soundtrack, with an option to play your own audio file |
+| Dependencies | Three.js and fonts loaded from jsDelivr; no build step |
 | Hosting | GitHub Pages |
 
 ## Screenshots
 
-Real captures of the game running in headless Google Chrome at 1280 × 800, taken on 5 December 2026. The garage and the start line were captured by GitHub Actions from the published page. The three gameplay shots come from running this repository's `index.html` in the same browser with Three.js 0.160.0 served from a local copy; no page errors were reported in any of the three runs.
+Captured in headless Google Chrome at 1280 × 800 on 7 December 2026, from this repository's `index.html` with Three.js 0.160.0 and the fonts served from local copies. Each run reported no page errors; the only console output was a GPU driver performance warning.
 
-### Garage and mode selection
+### Main menu and garage
 
-![Neon City: Overdrive garage, car selection and game modes](docs/screenshots/menu.png)
+| Main menu | Garage |
+|---|---|
+| ![Neon City: Overdrive main menu with Career, Quick play, Daily challenge, Garage and Settings](docs/screenshots/menu.png) | ![Neon City: Overdrive garage showing Falcon GT stats, upgrades, paint and underglow](docs/screenshots/garage.png) |
 
 ### Start line countdown
 
 ![Neon City: Overdrive at the start line during the race countdown](docs/screenshots/race.png)
 
-### Racing with nitro
+### Racing against rivals
 
-The Falcon GT at 358 km/h in third place, with a near-miss bonus on screen.
+Five AI rivals on the road. The race HUD shows position, elapsed time, distance, speed, the drift indicator and the slipstream callout.
 
-![Neon City: Overdrive during a race, using nitro](docs/screenshots/race-live.jpg)
+![Neon City: Overdrive race with rivals, slipstream callout and draft indicator](docs/screenshots/race-live.jpg)
 
-### Traffic Survival and Time Trial
+### Traffic, time trial and police
 
 | Traffic Survival | Time Trial |
 |---|---|
-| ![Traffic Survival with the score and three lives in the corner](docs/screenshots/traffic-live.jpg) | ![Time Trial with the clock and distance left in the corner](docs/screenshots/trial-live.jpg) |
+| ![Traffic Survival with the score, three lives and distance in the corner](docs/screenshots/traffic-live.jpg) | ![Time Trial with the clock and distance left in the corner](docs/screenshots/trial-live.jpg) |
+
+![Police chase with the escape timer and takedown count in the corner](docs/screenshots/police-live.jpg)
 
 ## Game modes
 
+**Career** has six districts of three events each, and each district ends with a boss duel. Events unlock in order once the previous one has at least one star. Each event awards up to three stars, so the full career is 54 stars. The bosses are King Blaze, Rex, Bablu Bhai, Nova Zero, Frostbite and finally The Phantom.
+
+**Quick play** lets you run any single mode, in any district or across all of them:
+
 | Mode | What to expect |
 |---|---|
-| **Race** | Compete against five AI rivals and aim for first place |
-| **Traffic Survival** | Dodge traffic, chain near-misses and keep going; three hits end the run |
-| **Time Trial** | Race the selected distance and try to beat your best time |
+| **Race** | Beat five AI rivals to the finish line. Choose Easy, Normal or Hard rivals and a Sprint 3 km, Classic 5.4 km or Grand Prix 9 km distance |
+| **Traffic** | Endless traffic with three lives. Near-misses multiply your score; three hits end the run |
+| **Time trial** | Open road with boost pads and ramps. Race your own ghost over the selected distance |
+| **Police** | Survive a 90-second chase. Ram cops while boosting to take them out |
+| **Stunt run** | 60 seconds of ramps. Roll, drift and fly for points |
+
+**Daily challenge** is one mode with a new goal every day. Meeting a goal for the first time that day awards 1,500 coins.
 
 ## The garage
 
-Choose from five vehicles, each with different speed, acceleration, handling and toughness values.
+The garage holds six vehicles. Each has its own top speed, acceleration, grip and toughness.
 
-| Car | Listed speed | Character |
+| Car | Top speed | Character |
 |---|---:|---|
 | Falcon GT | 300 km/h | Balanced all-rounder |
 | Viper X | 350 km/h | Very fast, heavier steering |
-| Titan V8 | 280 km/h | Quick launch and shrugs off hits |
-| Phantom F1 | 375 km/h | Fastest car, but crashes hurt more |
-| Toofan Auto | 255 km/h | Small and nimble |
+| Titan V8 | 285 km/h | Strong launch, shrugs off hits |
+| Phantom F1 | 375 km/h | Fastest car, but fragile |
+| Toofan Auto | 260 km/h | The legendary turbo rickshaw; quick acceleration and grip |
+| Bijli 1000 | 345 km/h | Superbike that slips through gaps |
+
+Coins won in races buy four upgrades for the selected car: **Engine** (top speed), **Nitro** (boost lasts longer), **Handling** (sharper steering) and **Armour** (tougher). Paint and underglow colours can be changed in the garage.
 
 ## On the road
 
-- The race starts with a countdown of about four seconds.
-- Gold pickups refill the nitro bar. Green pickups add a shield, up to three, and each shield absorbs one crash.
-- Near-misses build a combo and add to your score.
-- In Traffic Survival, the score and your remaining lives show in the corner. Three crashes end the run.
-- Best scores and best times are saved in your browser's local storage, per mode. Time Trial records are kept per car and distance.
+- A race starts with a three-light countdown before the car is released.
+- Drifting builds a boost; releasing a drift gives a short burst. Press the drift key in the air to barrel roll.
+- Nitro is held with Space and drains a boost bar.
+- Green pickups add a shield, up to three. Each shield absorbs one crash.
+- Near-misses and drifts build a combo and add to your score.
+- Best scores, best times and career progress are saved in your browser's local storage. Settings → Reset progress clears them.
 
-## Race settings
+## Settings
 
 | Setting | Options |
 |---|---|
-| Rival difficulty | Easy, Normal or Hard |
-| Race distance | Sprint · 3.6 km or Grand Prix · 7.2 km |
-| Camera | Three views, switched while driving |
-| Soundtrack | Original generated soundtrack or a user-selected audio file |
+| Music volume and sound effects | Sliders |
+| Soundtrack | Match the district, Overdrive, Midnight Drive, Nawab Nights, or your own audio file |
+| Graphics | Auto, High, Medium or Low |
+| Camera | Chase, High, Bumper or Cinematic |
+| Steering sensitivity | Slider |
+| Auto accelerate | On or off |
+| Tilt steering and vibration | Touch devices only (experimental) |
+| Fullscreen | Toggle |
 
 ## Controls
 
 | Input | Action |
 |---|---|
-| ← / A | Steer left |
-| → / D | Steer right |
-| ↑ / W | Full throttle. Without it the car cruises at about 78% of its top speed |
+| ← / A and → / D | Steer |
+| ↑ / W | Accelerate |
 | ↓ / S | Brake |
-| Space | Nitro boost, while the boost bar has charge left |
+| Space | Nitro |
+| Shift or X | Drift; release for a boost |
+| H | Horn |
 | C | Change camera |
 | M | Toggle music |
-| P / Esc | Pause or resume |
-| R | Restart the current mode |
-| Q | Return to the garage |
-| Pointer / touch | Press the left or right half of the game to steer in that direction |
+| N | Toggle sound effects |
+| P or Esc | Pause or resume |
+| R | Restart the current event |
+| Q | Return to the menu |
+
+Gamepad: left stick steers, RT accelerates, LT brakes, A nitro, X drift and Start pauses. On touch screens, the on-screen pad provides steering, DRIFT, NITRO and BRAKE buttons.
 
 ## How it works
 
-The city, road details, signs, vehicles and weather effects are assembled in the browser. The game loop updates the player car, rivals, traffic, pickups and HUD before rendering the scene with bloom post-processing.
+The city, road details, signs, vehicles and weather effects are built in the browser. Each frame the game loop updates the player car, rivals, traffic, pickups, police and the HUD, then renders the scene with bloom post-processing.
 
 ```mermaid
 flowchart LR
-  A["Procedural city and track"] --> D["Three.js scene"]
-  B["Cars, rivals and traffic"] --> D
-  C["Keyboard and pointer input"] --> E["Game update loop"]
+  A["Procedural city and districts"] --> D["Three.js scene"]
+  B["Cars, rivals, traffic and police"] --> D
+  C["Keyboard, gamepad and touch input"] --> E["Game update loop"]
   D --> E
   E --> F["Camera and HUD"]
   E --> G["EffectComposer and bloom"]
@@ -114,7 +137,7 @@ flowchart LR
 
 ## Run it locally
 
-The game is a single HTML file. To run it locally, serve the repository folder rather than opening the file directly:
+The game is a single HTML file. Serve the repository folder rather than opening the file directly:
 
 ```bash
 python3 -m http.server 8000
@@ -122,19 +145,19 @@ python3 -m http.server 8000
 
 Then open [http://localhost:8000](http://localhost:8000).
 
-An internet connection is needed because the Three.js modules are loaded from jsDelivr.
+An internet connection is needed because Three.js and the fonts are loaded from jsDelivr.
 
 ## Project layout
 
 | Path | What it contains |
 |---|---|
-| `index.html` | Complete game: scene, vehicles, audio, controls and game logic |
+| `index.html` | Complete game: scene, vehicles, audio, controls, career and game logic |
 | `docs/banner.svg` | Project banner |
-| `docs/screenshots/menu.png` | Garage and mode-selection capture |
-| `docs/screenshots/race.png` | In-game racing capture |
+| `docs/screenshots/` | Gameplay and menu captures used in this README |
 
 ## Known limits
 
 - Performance depends on the device's WebGL support and graphics hardware.
-- Three.js is loaded from jsDelivr, so the first load needs an internet connection.
+- Three.js and the fonts are loaded from jsDelivr, so the first load needs an internet connection.
+- Tilt steering and vibration are experimental and only apply on touch devices.
 - This repository does not currently include a license file.
