@@ -1,6 +1,6 @@
 # Neon City: Overdrive
 
-![Neon City: Overdrive — a Three.js arcade racer](docs/banner.svg)
+![Neon City: Overdrive — a Three.js arcade racer](docs/banner.webp)
 
 A browser-based 3D arcade racer set in a neon-lit city. Pick a car, race through six districts in career mode or jump straight into a quick play mode, drift for boosts, weave through traffic, outrun the police and take on a rival boss in every chapter.
 
@@ -152,7 +152,7 @@ An internet connection is needed because Three.js and the fonts are loaded from 
 | Path | What it contains |
 |---|---|
 | `index.html` | Complete game: scene, vehicles, audio, controls, career and game logic |
-| `docs/banner.svg` | Project banner |
+| `docs/banner.webp` | Project banner |
 | `docs/screenshots/` | Gameplay and menu captures used in this README |
 
 ## Known limits
