@@ -14,8 +14,8 @@ A browser-based 3D arcade racer set in a neon-lit city. Pick a car, race through
 |---|---|
 | Platform | Modern browser with WebGL and JavaScript modules; keyboard, gamepad or touch |
 | Built with | HTML, CSS, JavaScript and Three.js 0.160.0 |
-| Rendering | Three.js, EffectComposer and Unreal Bloom |
-| Audio | Web Audio API soundtrack, with an option to play your own audio file |
+| Rendering | Three.js, EffectComposer, Unreal Bloom, FXAA or 4× MSAA, and four graphics levels up to Ultra |
+| Audio | Web Audio API: a synthesized soundtrack, a physical engine model with a different voice per vehicle, and an option to play your own audio file |
 | Dependencies | Three.js and fonts loaded from jsDelivr; no build step |
 | Hosting | GitHub Pages |
 
@@ -65,24 +65,47 @@ Five AI rivals on the road. The race HUD shows position, elapsed time, distance,
 
 ## The garage
 
-The garage holds six vehicles. Each has its own top speed, acceleration, grip and toughness.
+The garage holds six vehicles. Each has its own top speed, acceleration, grip and toughness, its own model and its own engine sound.
 
 | Car | Top speed | Character |
 |---|---:|---|
-| Falcon GT | 300 km/h | Balanced all-rounder |
-| Viper X | 350 km/h | Very fast, heavier steering |
-| Titan V8 | 285 km/h | Strong launch, shrugs off hits |
-| Phantom F1 | 375 km/h | Fastest car, but fragile |
-| Toofan Auto | 260 km/h | The legendary turbo rickshaw; quick acceleration and grip |
-| Bijli 1000 | 345 km/h | Superbike that slips through gaps |
+| Falcon GT | 300 km/h | Balanced all-rounder; turbo six with a mid-range growl and turbo whistle |
+| Viper X | 350 km/h | Very fast, heavier steering; high, shrieking V10 |
+| Titan V8 | 285 km/h | Strong launch, shrugs off hits; deep, lumpy V8 burble |
+| Phantom F1 | 375 km/h | Fastest car, but fragile; high-revving racing engine |
+| Toofan Auto | 260 km/h | The legendary turbo rickshaw; quick acceleration and grip; single-cylinder put-put |
+| Bijli 1000 | 345 km/h | Superbike that slips through gaps; supercharged inline-four with an H2R-style whine |
+
+### Vehicle models
+
+Vehicles are built in code with beveled bodies, clearcoat paint, glass with interiors, detailed wheels and per-vehicle extras, then merged into a handful of draw calls each. The bike has a tucked rider in leathers, and the rickshaw has its own body, hood, bench and arched wheels.
+
+| Bijli 1000 | Toofan Auto |
+|---|---|
+| ![Bijli 1000 superbike from four angles](docs/screenshots/bike.png) | ![Toofan Auto rickshaw from four angles](docs/screenshots/rickshaw.png) |
+
+### Engine sound
+
+Each engine is synthesized from a physical model of firing pulses ringing through exhaust pipes, recorded as four loops at different revs and crossfaded and pitched to the live rpm. The game models gears, clutch slip off the line, a rev limiter, turbo blow-off and exhaust crackle, and each vehicle has its own character:
+
+| Vehicle | Sound |
+|---|---|
+| Falcon GT | Turbo straight-six: mid-range growl, turbo whistle, blow-off and crackle |
+| Viper X | Naturally aspirated V10: thin, high, shrieking |
+| Titan V8 | Two exhaust banks for a lumpy burble, rough idle, supercharger whine |
+| Phantom F1 | High-revving racing engine |
+| Toofan Auto | Single cylinder: separate thumps, tinny mid-range, valve tick |
+| Bijli 1000 | Supercharged inline-four: rising supercharger whine, flutter on lift, rasp, idle rattle |
 
 Coins won in races buy four upgrades for the selected car: **Engine** (top speed), **Nitro** (boost lasts longer), **Handling** (sharper steering) and **Armour** (tougher). Paint and underglow colours can be changed in the garage.
 
 ## On the road
 
+- The game opens on a TAP TO START screen. Browsers block sound until you interact, so the first tap or key press starts the music.
 - A race starts with a three-light countdown before the car is released.
 - Drifting builds a boost; releasing a drift gives a short burst. Press the drift key in the air to barrel roll.
 - Nitro is held with Space and drains a boost bar.
+- In Stunt run, rolling in the air scores bonus points on landing.
 - Green pickups add a shield, up to three. Each shield absorbs one crash.
 - Near-misses and drifts build a combo and add to your score.
 - Best scores, best times and career progress are saved in your browser's local storage. Settings → Reset progress clears them.
@@ -93,12 +116,30 @@ Coins won in races buy four upgrades for the selected car: **Engine** (top speed
 |---|---|
 | Music volume and sound effects | Sliders |
 | Soundtrack | Match the district, Overdrive, Midnight Drive, Nawab Nights, or your own audio file |
-| Graphics | Auto, High, Medium or Low |
+| Graphics | Auto, Ultra (advanced), High, Medium or Low. See [Graphics levels](#graphics-levels) |
+| Resolution scale | Slider from 0.5× to 1.5× |
+| Anti-aliasing | Auto, Off, FXAA or MSAA 4× |
+| Motion blur and bloom glow | Toggles |
 | Camera | Chase, High, Bumper or Cinematic |
 | Steering sensitivity | Slider |
 | Auto accelerate | On or off |
 | Tilt steering and vibration | Touch devices only (experimental) |
 | Fullscreen | Toggle |
+
+### Graphics levels
+
+Auto picks Medium on touch devices and High on desktops and never picks Ultra. Choose Ultra yourself if your device can handle it.
+
+| | Low | Medium | High | Ultra |
+|---|---|---|---|---|
+| Resolution | 0.85× | 1.3× | 2× | 2× (at least 1.4×) |
+| Edge smoothing | none | none | FXAA | 4× MSAA |
+| Bloom glow and colour grading | off | on | on | on |
+| Wet-road reflections | off | on | on | on, plus mirrored cars |
+| Rain and particles | 350 | 800 | 1,500 | 2,600 |
+| Texture filtering | 1× | 4× | 8× | 16× |
+| Motion-blur samples | 3 | 5 | 5 | 9 |
+| Headlight beams, chromatic aberration and film grain | no | no | no | yes |
 
 ## Controls
 
@@ -121,7 +162,7 @@ Gamepad: left stick steers, RT accelerates, LT brakes, A nitro, X drift and Star
 
 ## How it works
 
-The city, road details, signs, vehicles and weather effects are built in the browser. Each frame the game loop updates the player car, rivals, traffic, pickups, police and the HUD, then renders the scene with bloom post-processing.
+The city, road details, signs, vehicles and weather effects are built in the browser. Each frame the game loop updates the player car, rivals, traffic, pickups, police and the HUD, then renders the scene with post-processing (bloom, colour grading, motion blur and anti-aliasing, depending on the graphics level).
 
 ```mermaid
 flowchart LR
@@ -153,11 +194,13 @@ An internet connection is needed because Three.js and the fonts are loaded from 
 |---|---|
 | `index.html` | Complete game: scene, vehicles, audio, controls, career and game logic |
 | `docs/banner.webp` | Project banner |
-| `docs/screenshots/` | Gameplay and menu captures used in this README |
+| `docs/screenshots/` | Gameplay, menu and vehicle captures used in this README |
 
 ## Known limits
 
-- Performance depends on the device's WebGL support and graphics hardware.
+- Performance depends on the device's WebGL support and graphics hardware. Ultra is the most demanding level.
+- Engine sounds are synthesized, not recordings, so they approximate each engine rather than reproduce it.
+- The screenshots of the menu, garage and race were taken before the latest vehicle, audio and graphics update.
 - Three.js and the fonts are loaded from jsDelivr, so the first load needs an internet connection.
 - Tilt steering and vibration are experimental and only apply on touch devices.
 - This repository does not currently include a license file.
