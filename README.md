@@ -203,4 +203,4 @@ An internet connection is needed because Three.js and the fonts are loaded from 
 - The screenshots of the menu, garage and race were taken before the latest vehicle, audio and graphics update.
 - Three.js and the fonts are loaded from jsDelivr, so the first load needs an internet connection.
 - Tilt steering and vibration are experimental and only apply on touch devices.
-- This repository does not currently include a license file.
+- This repository does not include a license file yet.
