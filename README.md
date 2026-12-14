@@ -2,7 +2,7 @@
 
 ![Neon City: Overdrive — a Three.js arcade racer](docs/banner.webp)
 
-A browser-based 3D arcade racer set in a neon-lit city. Pick a car, race through six districts in career mode or jump straight into a quick play mode, drift for boosts, weave through traffic, outrun the police and take on a rival boss in every chapter.
+A browser-based 3D arcade racer set across six neon districts, including Old Lucknow Nights and Frost Pass. The upgraded build expands the garage to ten vehicles, adds new career events and rivals, and keeps the race, traffic, time-trial, police and stunt challenges alongside a richer career and daily challenge.
 
 <p align="center">
   <a href="https://akamarucodes.github.io/CAR-RACING/"><strong>▶ Play Neon City: Overdrive</strong></a>
@@ -18,6 +18,8 @@ A browser-based 3D arcade racer set in a neon-lit city. Pick a car, race through
 | Audio | Web Audio API: a synthesized soundtrack, a physical engine model with a different voice per vehicle, and an option to play your own audio file |
 | Dependencies | Three.js and fonts loaded from jsDelivr; no build step |
 | Hosting | GitHub Pages |
+| Career | Six districts, three events per district, boss duels and daily challenge |
+| Garage | 10 selectable vehicles, from superbikes and rickshaws to hypercars and endurance racers |
 
 ## Screenshots
 
@@ -65,7 +67,7 @@ Five AI rivals on the road. The race HUD shows position, elapsed time, distance,
 
 ## The garage
 
-The garage holds six vehicles. Each has its own top speed, acceleration, grip and toughness, its own model and its own engine sound.
+The upgraded garage holds ten vehicles. Each has its own top speed, acceleration, grip and toughness, its own model and its own engine sound.
 
 | Car | Top speed | Character |
 |---|---:|---|
@@ -75,6 +77,10 @@ The garage holds six vehicles. Each has its own top speed, acceleration, grip an
 | Phantom F1 | 375 km/h | Fastest car, but fragile; high-revving racing engine |
 | Toofan Auto | 260 km/h | The legendary turbo rickshaw; quick acceleration and grip; single-cylinder put-put |
 | Bijli 1000 | 345 km/h | Superbike that slips through gaps; supercharged inline-four with an H2R-style whine |
+| Garuda EV | 385 km/h | Dual-motor electric hypercar |
+| Agni GT-R | 335 km/h | AWD twin-turbo launch beast |
+| Shikari LMP | 395 km/h | Endurance prototype racer |
+| Yodha 4x4 | 295 km/h | Armored cyber-enforcer |
 
 ### Vehicle models
 
@@ -200,7 +206,7 @@ An internet connection is needed because Three.js and the fonts are loaded from 
 
 - Performance depends on the device's WebGL support and graphics hardware. Ultra is the most demanding level.
 - Engine sounds are synthesized, not recordings, so they approximate each engine rather than reproduce it.
-- The screenshots of the menu, garage and race were taken before the latest vehicle, audio and graphics update.
+- Existing screenshots are retained from the earlier build and may not show the new garage vehicles or expanded districts.
 - Three.js and the fonts are loaded from jsDelivr, so the first load needs an internet connection.
 - Tilt steering and vibration are experimental and only apply on touch devices.
 - This repository does not include a license file yet.
